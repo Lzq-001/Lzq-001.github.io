@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Zhaoqi Lin · Personal Homepage</title>
+<meta name="description" content="Zhaoqi Lin (蔺赵琦) — student at Huazhong University of Science and Technology. Research on cybersecurity, LLM-based code analysis and LLM post-training." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236366f1'/><text x='50' y='68' font-size='52' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'>Z</text></svg>" />
+<style>
+  :root {
+    --bg: #f7f8fc;
+    --bg-soft: #ffffff;
+    --text: #1c2333;
+    --muted: #5b6478;
+    --border: #e3e7f0;
+    --accent: #6366f1;
+    --accent-2: #8b5cf6;
+    --card-shadow: 0 10px 30px rgba(30, 41, 90, 0.08);
+    --hero-glow: radial-gradient(circle at 15% 20%, rgba(99, 102, 241, 0.18), transparent 45%), radial-gradient(circle at 85% 10%, rgba(139, 92, 246, 0.16), transparent 40%);
+    --chip-bg: #eef0ff;
+    --chip-text: #4f46e5;
+  }
+  [data-theme="dark"] {
+    --bg: #0b1020;
+    --bg-soft: #131a2e;
+    --text: #e8ecf8;
+    --muted: #9aa5c0;
+    --border: #232d4a;
+    --accent: #818cf8;
+    --accent-2: #a78bfa;
+    --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    --hero-glow: radial-gradient(circle at 15% 20%, rgba(99, 102, 241, 0.28), transparent 45%), radial-gradient(circle at 85% 10%, rgba(139, 92, 246, 0.22), transparent 40%);
+    --chip-bg: #1e2748;
+    --chip-text: #a5b4fc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    transition: background-color .3s ease, color .3s ease;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* ---------- Nav ---------- */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1080px; margin: 0 auto; padding: 0 24px;
+    height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; letter-spacing: .2px; }
+  .brand .logo {
+    width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff; font-weight: 800; font-size: .95rem;
+  }
+  .nav-links { display: flex; align-items: center; gap: 6px; }
+  .nav-links a {
+    padding: 8px 14px; border-radius: 999px; font-size: .92rem; color: var(--muted);
+    transition: color .2s ease, background .2s ease;
+  }
+  .nav-links a:hover { color: var(--text); background: var(--chip-bg); }
+  .theme-btn {
+    width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border);
+    background: var(--bg-soft); color: var(--text); cursor: pointer;
+    display: grid; place-items: center; font-size: 1.05rem; margin-left: 6px;
+    transition: transform .2s ease, border-color .2s ease;
+  }
+  .theme-btn:hover { transform: rotate(15deg); border-color: var(--accent); }
+  .menu-btn { display: none; background: none; border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 6px 10px; font-size: 1.1rem; cursor: pointer; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background-image: var(--hero-glow);
+    padding: 88px 24px 72px;
+  }
+  .hero-inner {
+    max-width: 1080px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 48px; flex-wrap: wrap;
+  }
+  .hero-text { flex: 1 1 460px; }
+  .hero .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: .82rem; font-weight: 600; letter-spacing: .6px; text-transform: uppercase;
+    color: var(--chip-text); background: var(--chip-bg);
+    padding: 6px 12px; border-radius: 999px; margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.15; letter-spacing: -.5px;
+    margin-bottom: 14px;
+  }
+  .hero h1 .grad {
+    background: linear-gradient(120deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero .role { font-size: 1.12rem; color: var(--muted); max-width: 560px; margin-bottom: 12px; }
+  .hero .tagline { color: var(--muted); max-width: 560px; margin-bottom: 28px; }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 22px; border-radius: 999px; font-weight: 600; font-size: .95rem;
+    transition: transform .15s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff;
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(99, 102, 241, 0.42); }
+  .btn-ghost { border: 1px solid var(--border); background: var(--bg-soft); color: var(--text); }
+  .btn-ghost:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+  .avatar-wrap { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .avatar {
+    width: 188px; height: 188px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    display: grid; place-items: center; color: #fff; font-size: 3.4rem; font-weight: 800; letter-spacing: 1px;
+    box-shadow: 0 18px 40px rgba(99, 102, 241, 0.3);
+    position: relative;
+  }
+  .avatar::after {
+    content: ""; position: absolute; inset: -8px; border-radius: 50%;
+    border: 2px dashed color-mix(in srgb, var(--accent) 45%, transparent);
+    animation: spin 22s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .avatar-caption { font-size: .9rem; color: var(--muted); text-align: center; }
+
+  /* ---------- Sections ---------- */
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  section.block { padding: 64px 0 8px; }
+  .section-head { margin-bottom: 28px; }
+  .section-head .kicker { font-size: .78rem; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--accent); }
+  .section-head h2 { font-size: 1.7rem; letter-spacing: -.3px; margin-top: 4px; }
+  .section-head p { color: var(--muted); margin-top: 6px; max-width: 680px; }
+
+  .card {
+    background: var(--bg-soft); border: 1px solid var(--border);
+    border-radius: 18px; padding: 24px; box-shadow: var(--card-shadow);
+  }
+  .about-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 22px; align-items: start; }
+  .about-text p + p { margin-top: 12px; }
+  .about-text p { color: var(--muted); }
+  .about-text strong { color: var(--text); }
+  .facts { display: grid; gap: 14px; }
+  .fact { display: flex; gap: 12px; align-items: flex-start; }
+  .fact .ico {
+    flex: 0 0 auto; width: 38px; height: 38px; border-radius: 11px;
+    background: var(--chip-bg); color: var(--chip-text);
+    display: grid; place-items: center; font-size: 1.05rem;
+  }
+  .fact .label { font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .7px; }
+  .fact .value { font-weight: 600; font-size: .95rem; }
+
+  .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .research-card { transition: transform .2s ease, border-color .2s ease; }
+  .research-card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 50%, var(--border)); }
+  .research-card .ico {
+    width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 18%, transparent), color-mix(in srgb, var(--accent-2) 18%, transparent));
+    font-size: 1.35rem; margin-bottom: 14px;
+  }
+  .research-card h3 { font-size: 1.08rem; margin-bottom: 8px; }
+  .research-card p { color: var(--muted); font-size: .93rem; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .chip {
+    font-size: .84rem; font-weight: 600; padding: 6px 13px; border-radius: 999px;
+    background: var(--chip-bg); color: var(--chip-text);
+  }
+
+  .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .project {
+    display: flex; flex-direction: column; gap: 10px;
+    transition: transform .2s ease, border-color .2s ease;
+  }
+  .project:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 50%, var(--border)); }
+  .project-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .project h3 { font-size: 1.05rem; display: flex; align-items: center; gap: 8px; }
+  .project .tag { font-size: .72rem; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); }
+  .project p { color: var(--muted); font-size: .93rem; flex: 1; }
+  .project .link { color: var(--accent); font-weight: 600; font-size: .9rem; display: inline-flex; align-items: center; gap: 6px; }
+  .project .link:hover { text-decoration: underline; }
+
+  .contact-card {
+    display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, var(--bg-soft)), color-mix(in srgb, var(--accent-2) 14%, var(--bg-soft)));
+  }
+  .contact-card h3 { font-size: 1.25rem; margin-bottom: 4px; }
+  .contact-card p { color: var(--muted); font-size: .95rem; }
+  .contact-links { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  footer { margin-top: 72px; border-top: 1px solid var(--border); padding: 28px 24px; text-align: center; color: var(--muted); font-size: .86rem; }
+
+  /* reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 860px) {
+    .cards-3 { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; }
+    .projects { grid-template-columns: 1fr; }
+    .hero { padding: 56px 20px 48px; }
+    .nav-links {
+      display: none; position: absolute; top: 64px; left: 0; right: 0;
+      flex-direction: column; align-items: stretch; gap: 4px;
+      background: var(--bg-soft); border-bottom: 1px solid var(--border); padding: 12px 16px 16px;
+    }
+    .nav-links.open { display: flex; }
+    .menu-btn { display: block; }
+    .theme-btn { margin-left: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <span class="logo">ZL</span>
+      <span>Zhaoqi Lin</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div style="display:flex;align-items:center;">
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <span class="eyebrow">👋 Hello, I'm</span>
+        <h1>Zhaoqi Lin <span class="grad">蔺赵琦</span></h1>
+        <p class="role">Student at Huazhong University of Science and Technology (HUST) · Cybersecurity</p>
+        <p class="tagline">
+          Exploring the intersection of large language models and software security —
+          from LLM-based vulnerability detection to post-training with SFT and RL.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="mailto:1373018655@qq.com">✉️ Get in Touch</a>
+          <a class="btn btn-ghost" href="https://github.com/Lzq-001" target="_blank" rel="noopener">GitHub Profile</a>
+        </div>
+      </div>
+      <div class="avatar-wrap">
+        <div class="avatar" aria-hidden="true">ZL</div>
+        <div class="avatar-caption">Wuhan, China</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="block container" id="about">
+    <div class="section-head reveal">
+      <div class="kicker">About</div>
+      <h2>A little about me</h2>
+    </div>
+    <div class="about-grid reveal">
+      <div class="card about-text">
+        <p>
+          I'm <strong>Zhaoqi Lin (蔺赵琦)</strong>, a student at <strong>Huazhong University of Science and Technology (HUST)</strong>
+          with a research focus on <strong>cybersecurity</strong>.
+        </p>
+        <p>
+          My current interests center on applying large language models to code security problems —
+          in particular automated vulnerability detection and static analysis (SAST) — as well as
+          training and aligning LLMs with supervised fine-tuning (SFT) and reinforcement learning (RL).
+        </p>
+        <p>
+          I enjoy turning research ideas into working systems and sharing what I build on GitHub.
+        </p>
+        <div class="chips">
+          <span class="chip">Python</span>
+          <span class="chip">PyTorch</span>
+          <span class="chip">LLM Fine-tuning</span>
+          <span class="chip">RLHF / RL</span>
+          <span class="chip">Static Analysis</span>
+          <span class="chip">Linux</span>
+          <span class="chip">Git</span>
+        </div>
+      </div>
+      <div class="card facts">
+        <div class="fact">
+          <div class="ico">🎓</div>
+          <div>
+            <div class="label">Affiliation</div>
+            <div class="value">Huazhong University of Science and Technology</div>
+          </div>
+        </div>
+        <div class="fact">
+          <div class="ico">🔬</div>
+          <div>
+            <div class="label">Research Focus</div>
+            <div class="value">Cybersecurity · LLM for Code</div>
+          </div>
+        </div>
+        <div class="fact">
+          <div class="ico">📍</div>
+          <div>
+            <div class="label">Location</div>
+            <div class="value">Wuhan, Hubei, China</div>
+          </div>
+        </div>
+        <div class="fact">
+          <div class="ico">📫</div>
+          <div>
+            <div class="label">Email</div>
+            <div class="value"><a href="mailto:1373018655@qq.com" style="color:var(--accent)">1373018655@qq.com</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Research -->
+  <section class="block container" id="research">
+    <div class="section-head reveal">
+      <div class="kicker">Research</div>
+      <h2>What I work on</h2>
+      <p>Three threads I'm actively learning and building around.</p>
+    </div>
+    <div class="cards-3">
+      <article class="card research-card reveal">
+        <div class="ico">🛡️</div>
+        <h3>LLM-based Vulnerability Detection</h3>
+        <p>Using large language models to find security flaws in source code, combining semantic understanding with static analysis signals for more accurate and explainable detection.</p>
+      </article>
+      <article class="card research-card reveal">
+        <div class="ico">🧠</div>
+        <h3>LLM Post-training (SFT &amp; RL)</h3>
+        <p>Supervised fine-tuning and reinforcement learning to align models toward reliable reasoning and domain-specific tasks, with an emphasis on code and security domains.</p>
+      </article>
+      <article class="card research-card reveal">
+        <div class="ico">🔎</div>
+        <h3>Static Analysis (SAST)</h3>
+        <p>Improving traditional static application security testing pipelines with learned models, aiming to reduce false positives and surface real risks in large codebases.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="block container" id="projects">
+    <div class="section-head reveal">
+      <div class="kicker">Projects</div>
+      <h2>Things I've built</h2>
+    </div>
+    <div class="projects">
+      <article class="card project reveal">
+        <div class="project-top">
+          <h3>📦 haporxy</h3>
+          <span class="tag">GitHub</span>
+        </div>
+        <p>A personal project hosted on GitHub. Check the repository for details and source code.</p>
+        <a class="link" href="https://github.com/Lzq-001/haporxy" target="_blank" rel="noopener">View repository →</a>
+      </article>
+      <article class="card project reveal">
+        <div class="project-top">
+          <h3>🌐 Personal Homepage</h3>
+          <span class="tag">Web</span>
+        </div>
+        <p>This site — a lightweight, dependency-free single-page homepage built with pure HTML, CSS and JavaScript, deployed with GitHub Pages.</p>
+        <a class="link" href="https://github.com/Lzq-001/Lzq-001.github.io" target="_blank" rel="noopener">View source →</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="block container" id="contact">
+    <div class="card contact-card reveal">
+      <div>
+        <h3>Let's connect</h3>
+        <p>Feel free to reach out about research, collaboration, or anything interesting.</p>
+      </div>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="mailto:1373018655@qq.com">Email me</a>
+        <a class="btn btn-ghost" href="https://github.com/Lzq-001" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © <span id="year">2026</span> Zhaoqi Lin · Built with plain HTML/CSS/JS · Hosted on GitHub Pages
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById('themeBtn');
+    function apply(theme) {
+      root.setAttribute('data-theme', theme);
+      btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+    }
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    apply(saved || (prefersDark ? 'dark' : 'light'));
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      apply(next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+
+    var menuBtn = document.getElementById('menuBtn');
+    var navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', function () { navLinks.classList.toggle('open'); });
+    navLinks.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') navLinks.classList.remove('open');
+    });
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>
